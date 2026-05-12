@@ -3,7 +3,7 @@ package services
 import (
 	"context"
 
-	"github.com/bennygunawan/go-template/example/repository"
+	"github.com/bennygunawan/go-template/internal/example/repository"
 )
 
 // definition

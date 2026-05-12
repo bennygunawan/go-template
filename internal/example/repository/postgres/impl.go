@@ -4,7 +4,7 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/bennygunawan/go-template/example/repository"
+	"github.com/bennygunawan/go-template/internal/example/repository"
 )
 
 // definition

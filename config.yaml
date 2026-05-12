@@ -1,0 +1,33 @@
+app:
+  name: template
+  env: sit
+
+server:
+  host: 0.0.0.0
+  port: 8080
+  mode: default
+
+log:
+  level: debug
+
+database:
+  migration:
+    path: schema/migrations
+  # mysql:
+  #   driver: mysql
+  #   username: user_apps
+  #   password: Testing123!
+  #   readconnection: username:password@(192.168.18.5:3306)/db_gpdi?parseTime=true
+  #   writeconnection: username:password@(192.168.18.5:3306)/db_gpdi?parseTime=true
+  postgres:
+    username: myuser
+    password: mypassword
+    hostport: 172.17.0.1:5432
+    write:
+      connection: postgres://{username}:{password}@{hostport}/{database}?sslmode=disable&target_session_attrs=read-write
+      database: mydatabase
+      driver: pgx
+    read:
+      connection: postgres://{username}:{password}@{hostport}/{database}?sslmode=disable&target_session_attrs=read-only
+      database: mydatabase
+      driver: pgx

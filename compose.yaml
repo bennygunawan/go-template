@@ -1,0 +1,33 @@
+# docker compose up
+# docker compose down
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydatabase
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend
+#  app:
+#    build: .
+#    environment:
+#      DATABASE_URL: postgresql://user:password@db:5432/mydatabase
+#    depends_on:
+#      - db
+#    networks:
+#      - backend
+
+volumes:
+  postgres_data:
+
+#docker network inspect bridge
+networks: #172.17.0.1
+  backend:
+    driver: bridge
